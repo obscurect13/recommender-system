@@ -1,0 +1,16 @@
+name: app-env
+channels:
+  - conda-forge
+dependencies:
+  - python=3.9
+  - lightfm=1.16
+  - numpy=1.23.5
+  - scipy=1.9.3
+  - fastapi
+  - uvicorn
+  - pandas
+  - joblib
+  - pytest
+  - httpx
+  - streamlit
+  - requests

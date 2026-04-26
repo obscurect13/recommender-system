@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      - name: Set up Miniconda
+        uses: conda-incubator/setup-miniconda@v2
+        with:
+          environment-file: environment.yml
+          activate-environment: app-env
+          auto-activate-base: false
+
+      - name: Train model (generate artifacts)
+        shell: bash -el {0}
+        run: python src/train.py
+
+      - name: Run tests
+        shell: bash -el {0}
+        env:
+          OPENBLAS_NUM_THREADS: "1"
+          OMP_NUM_THREADS: "1"
+          MKL_NUM_THREADS: "1"
+        run: pytest tests/test_app.py -v --tb=short
+
+      - name: Upload model artifacts
+        uses: actions/upload-artifact@v3
+        if: success()
+        with:
+          name: model-artifacts
+          path: models/
+          retention-days: 7
