@@ -40,3 +40,14 @@ jobs:
           name: model-artifacts
           path: models/
           retention-days: 7
+
+  docker-build:
+    runs-on: ubuntu-latest
+    needs: test
+
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Build Docker images
+        run: docker compose build
